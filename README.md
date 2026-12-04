@@ -422,10 +422,11 @@ fprintf('Tinggi %.2f..%.2f, elongasi %.2f..%.2f, lolos MABIMS = %d\n', ...
 ## 6. Rumus-rumus yang Digunakan
 
 > Semua sudut dalam derajat kecuali disebut lain. Rujukan utama: Meeus, *Astronomical Algorithms* (1998).
+> Notasi: subskrip **B** = Bulan, subskrip **⊙** = Matahari.
 
 ### 6.1 Konversi Waktu
 
-**Kalender → Julian Day** (Meeus Bab 7). Jika bulan $M \le 2$, maka $Y \leftarrow Y-1$ dan $M \leftarrow M+12$:
+**Kalender → Julian Day** (Meeus Bab 7). Jika bulan $`M \le 2`$, maka $`Y \leftarrow Y-1`$ dan $`M \leftarrow M+12`$:
 
 $$
 A = \left\lfloor \frac{Y}{100} \right\rfloor,\qquad B = 2 - A + \left\lfloor \frac{A}{4} \right\rfloor
@@ -435,7 +436,7 @@ $$
 JD = \lfloor 365{,}25\,(Y+4716) \rfloor + \lfloor 30{,}6001\,(M+1) \rfloor + D + \frac{jam}{24} + B - 1524{,}5
 $$
 
-**Abad Julian (Terrestrial Time)** sejak J2000.0, dengan $\Delta T = 69{,}184$ s:
+**Abad Julian (Terrestrial Time)** sejak J2000.0, dengan $`\Delta T = 69{,}184`$ s:
 
 $$
 T = \frac{JD_{UT} + \Delta T/86400 - 2451545{,}0}{36525}
@@ -465,12 +466,12 @@ Jarak (AU) dan bujur tampak (dengan nutasi dan aberasi):
 
 $$
 R = \frac{1{,}000001018\,(1-e^2)}{1 + e\cos(M + C)},\qquad
-\lambda_\odot = L_0 + C + \Delta\psi - \frac{20{,}4898''}{R}
+\lambda_{\odot} = L_0 + C + \Delta\psi - \frac{20{,}4898''}{R}
 $$
 
 ### 6.3 Posisi Bulan (ELP-2000/82 ringkas, Meeus Bab 47)
 
-Argumen fundamental $L'$ (bujur rata-rata), $D$ (elongasi rata-rata), $M$ (anomali Matahari), $M'$ (anomali Bulan), $F$ (argumen lintang) berupa polinomial derajat 4 dalam $T$. Faktor eksentrisitas $E = 1 - 0{,}002516\,T - 0{,}0000074\,T^2$.
+Argumen fundamental $`L'`$ (bujur rata-rata), $`D`$ (elongasi rata-rata), $`M`$ (anomali Matahari), $`M'`$ (anomali Bulan), $`F`$ (argumen lintang) berupa polinomial derajat 4 dalam $`T`$. Faktor eksentrisitas $`E = 1 - 0{,}002516\,T - 0{,}0000074\,T^2`$.
 
 $$
 \Sigma l = \sum_{i=1}^{60} l_i\,E^{|m_i|}\sin(d_iD + m_iM + m'_iM' + f_iF) + 3958\sin A_1 + 1962\sin(L'-F) + 318\sin A_2
@@ -485,8 +486,8 @@ $$
 $$
 
 $$
-\lambda_\text{☾} = L' + \frac{\Sigma l}{10^6} + \Delta\psi,\qquad
-\beta_\text{☾} = \frac{\Sigma b}{10^6},\qquad
+\lambda_{\mathrm{B}} = L' + \frac{\Sigma l}{10^6} + \Delta\psi,\qquad
+\beta_{\mathrm{B}} = \frac{\Sigma b}{10^6},\qquad
 \Delta = 385000{,}56 + \frac{\Sigma r}{1000}\ \text{km},\qquad
 \pi = \arcsin\frac{6378{,}14}{\Delta}
 $$
@@ -510,11 +511,11 @@ $$
 Ekliptika → ekuator:
 
 $$
-\alpha = \operatorname{atan2}(\sin\lambda\cos\varepsilon - \tan\beta\sin\varepsilon,\ \cos\lambda),\qquad
+\alpha = \mathrm{atan2}(\sin\lambda\cos\varepsilon - \tan\beta\sin\varepsilon,\ \cos\lambda),\qquad
 \delta = \arcsin(\sin\beta\cos\varepsilon + \cos\beta\sin\varepsilon\sin\lambda)
 $$
 
-Waktu sideris tampak Greenwich dan sudut jam lokal ($L$ = bujur timur positif):
+Waktu sideris tampak Greenwich dan sudut jam lokal ($`L`$ = bujur timur positif):
 
 $$
 \theta_0 = 280{,}46061837 + 360{,}98564736629\,(JD - 2451545) + 0{,}000387933\,T^2 - \frac{T^3}{38710000} + \Delta\psi\cos\varepsilon
@@ -535,13 +536,13 @@ $$
 **Persamaan (1) — Ijtimak:** selisih bujur dibungkus ke rentang (−180°, 180°]:
 
 $$
-f(t) = \operatorname{wrap}\big(\lambda_\text{☾}(t) - \lambda_\odot(t)\big) = \big[(\lambda_\text{☾} - \lambda_\odot + 180) \bmod 360\big] - 180 = 0
+f(t) = \mathrm{wrap}\big(\lambda_{\mathrm{B}}(t) - \lambda_{\odot}(t)\big) = \big[(\lambda_{\mathrm{B}} - \lambda_{\odot} + 180) \bmod 360\big] - 180 = 0
 $$
 
-**Persamaan (2) — Terbenam Matahari:** dengan semidiameter $s_\odot = 959{,}63''/R$ dan elevasi pengamat $e$ (meter):
+**Persamaan (2) — Terbenam Matahari:** dengan semidiameter $`s_{\odot} = 959{,}63''/R`$ dan elevasi pengamat $`e`$ (meter):
 
 $$
-h_0 = -\left(34' + s_\odot + 1{,}76'\sqrt{e}\right),\qquad g(t) = h_\odot(t) - h_0 = 0
+h_0 = -\left(34' + s_{\odot} + 1{,}76'\sqrt{e}\right),\qquad g(t) = h_{\odot}(t) - h_0 = 0
 $$
 
 ### 6.7 Tinggi Hilal & Elongasi
@@ -555,18 +556,18 @@ u = \arctan(0{,}99664719\tan\varphi),\quad
 $$
 
 $$
-\Delta\alpha = \operatorname{atan2}\big(-\rho\cos\varphi'\sin\pi\sin H,\ \cos\delta - \rho\cos\varphi'\sin\pi\cos H\big)
+\Delta\alpha = \mathrm{atan2}\big(-\rho\cos\varphi'\sin\pi\sin H,\ \cos\delta - \rho\cos\varphi'\sin\pi\cos H\big)
 $$
 
 $$
-\delta' = \operatorname{atan2}\big((\sin\delta - \rho\sin\varphi'\sin\pi)\cos\Delta\alpha,\ \cos\delta - \rho\cos\varphi'\sin\pi\cos H\big)
+\delta' = \mathrm{atan2}\big((\sin\delta - \rho\sin\varphi'\sin\pi)\cos\Delta\alpha,\ \cos\delta - \rho\cos\varphi'\sin\pi\cos H\big)
 $$
 
 $$
 h_\text{topo} = h(\varphi,\ \delta',\ H - \Delta\alpha)
 $$
 
-**Refraksi Saemundsson (Meeus Bab 16)**, berlaku untuk $h > -1^\circ$ (selain itu 0):
+**Refraksi Saemundsson (Meeus Bab 16)**, berlaku untuk $`h > -1^\circ`$ (selain itu 0):
 
 $$
 R = \frac{1{,}02'}{\tan\left(h + \dfrac{10{,}3}{h + 5{,}11}\right)},\qquad h_\text{obs} = h_\text{topo} + R
@@ -575,7 +576,7 @@ $$
 **Elongasi geosentrik Bulan–Matahari:**
 
 $$
-\cos\psi = \sin\delta_\text{☾}\sin\delta_\odot + \cos\delta_\text{☾}\cos\delta_\odot\cos(\alpha_\text{☾} - \alpha_\odot)
+\cos\psi = \sin\delta_{\mathrm{B}}\sin\delta_{\odot} + \cos\delta_{\mathrm{B}}\cos\delta_{\odot}\cos(\alpha_{\mathrm{B}} - \alpha_{\odot})
 $$
 
 ### 6.8 Kriteria MABIMS
@@ -588,46 +589,46 @@ Jika **minimal satu** titik grid Indonesia memenuhi pada petang 29 Hijriah → t
 
 ### 6.9 Metode Numerik
 
-**Biseksi** — berhenti saat $b - a \le 2\,\text{tol}$:
+**Biseksi** — berhenti saat $`b - a \le 2\,\text{tol}`$:
 
 $$
 x_k = \frac{a + b}{2}
 $$
 
-**Regula Falsi** — berhenti saat $|x_k - x_{k-1}| \le \text{tol}$:
+**Regula Falsi** — berhenti saat $`|x_k - x_{k-1}| \le \text{tol}`$:
 
 $$
 x_k = b - f(b)\,\frac{b - a}{f(b) - f(a)}
 $$
 
-**Secant** — berhenti saat $|x_{k+1} - x_k| \le \text{tol}$:
+**Secant** — berhenti saat $`|x_{k+1} - x_k| \le \text{tol}`$:
 
 $$
 x_{k+1} = x_k - f(x_k)\,\frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}
 $$
 
-**ITP (Interpolate–Truncate–Project)** — Oliveira & Takahashi (2021), parameter bawaan $\kappa_1 = 0{,}2/(b-a)$, $\kappa_2 = 2$, $n_0 = 1$:
+**ITP (Interpolate–Truncate–Project)** — Oliveira & Takahashi (2021), parameter bawaan $`\kappa_1 = 0{,}2/(b-a)`$, $`\kappa_2 = 2`$, $`n_0 = 1`$:
 
 $$
 n_{1/2} = \left\lceil \log_2\frac{b-a}{2\,\text{tol}} \right\rceil,\qquad n_{\max} = n_{1/2} + n_0
 $$
 
-Pada iterasi ke-$j$:
+Pada iterasi ke-$`j`$:
 
-1. **Interpolate:** $\displaystyle x_f = \frac{y_b\,a - y_a\,b}{y_b - y_a}$, $\quad x_{1/2} = \frac{a+b}{2}$
-2. **Truncate:** $\delta = \kappa_1 (b-a)^{\kappa_2}$, $\sigma = \operatorname{sign}(x_{1/2} - x_f)$
+1. **Interpolate:** $`\displaystyle x_f = \frac{y_b\,a - y_a\,b}{y_b - y_a}`$, $`\quad x_{1/2} = \frac{a+b}{2}`$
+2. **Truncate:** $`\delta = \kappa_1 (b-a)^{\kappa_2}`$, $`\sigma = \mathrm{sign}(x_{1/2} - x_f)`$
 
 $$
 x_t = \begin{cases} x_f + \sigma\delta, & \delta \le |x_{1/2} - x_f| \\ x_{1/2}, & \text{lainnya} \end{cases}
 $$
 
-3. **Project:** $r = \text{tol}\cdot 2^{\,n_{\max} - j} - \dfrac{b-a}{2}$
+3. **Project:** $`r = \text{tol}\cdot 2^{\,n_{\max} - j} - \dfrac{b-a}{2}`$
 
 $$
 x_\text{ITP} = \begin{cases} x_t, & |x_t - x_{1/2}| \le r \\ x_{1/2} - \sigma r, & \text{lainnya} \end{cases}
 $$
 
-4. **Update interval** berdasarkan tanda $f(x_\text{ITP})$; berhenti saat $b - a \le 2\,\text{tol}$. Dijamin selesai dalam paling banyak $n_{\max}$ iterasi.
+4. **Update interval** berdasarkan tanda $`f(x_\text{ITP})`$; berhenti saat $`b - a \le 2\,\text{tol}`$. Dijamin selesai dalam paling banyak $`n_{\max}`$ iterasi.
 
 ### 6.10 Ukuran Evaluasi
 
@@ -636,7 +637,7 @@ e = t_\text{program} - t_\text{acuan},\qquad
 \overline{|e|} = \frac{1}{N}\sum_{i=1}^{N} |e_i|
 $$
 
-**Iterasi sampai toleransi:** $n^* = \min\{k : |x_k - x^*| \le \text{tol}\}$, dengan akar acuan $x^*$ dihitung memakai Biseksi bertoleransi $10^{-9}$ hari.
+**Iterasi sampai toleransi:** $`n^* = \min\{k : |x_k - x^*| \le \text{tol}\}`$, dengan akar acuan $`x^*`$ dihitung memakai Biseksi bertoleransi $`10^{-9}`$ hari.
 
 ---
 
@@ -806,6 +807,6 @@ Didistribusikan di bawah **Lisensi MIT**. Lihat berkas [LICENSE](LICENSE) untuk 
 
 <div align="center">
 
-Dibuat oleh **Kelompok D_1** — Metode Numerik, S1 Informatika, Universitas Sebelas Maret · 2026
+Made by *Kelompok 1 - Kelas 2025D* — Metode Numerik, S1 Informatika, Universitas Sebelas Maret · 2026
 
 </div>
