@@ -807,6 +807,9 @@ Didistribusikan di bawah **Lisensi MIT**. Lihat berkas [LICENSE](LICENSE) untuk 
 
 <div align="center">
 
-Made by *Kelompok 1 - Kelas 2025D* — Metode Numerik, S1 Informatika, Universitas Sebelas Maret · 2026
+**© Kelompok 1 - Kelas 2025D** — Metode Numerik, 
+Program Studi Informatika 
+Universitas Sebelas Maret 
+2026
 
 </div>
